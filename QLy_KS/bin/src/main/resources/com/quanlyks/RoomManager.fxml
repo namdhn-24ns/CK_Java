@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.quanlyks.controller.RoomManagerController"
+            prefWidth="700" prefHeight="500"
+            stylesheets="@styleadmin-pro.css"
+            styleClass="root">
+
+    <!-- Header -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="header-bar">
+            <padding>
+                <Insets top="10" bottom="10" left="20" right="20"/>
+            </padding>
+            <children>
+                <Label text="🏨 Quản lý phòng" styleClass="title-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnSwitchTheme" text="🌙/☀️" onAction="#handleSwitchTheme"/>
+
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Bảng dữ liệu -->
+    <center>
+        <TableView fx:id="roomTable" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="colNumber" text="Số phòng" prefWidth="100"/>
+                <TableColumn fx:id="colType" text="Loại phòng" prefWidth="200"/>
+                <TableColumn fx:id="colPrice" text="Giá (VNĐ)" prefWidth="150"/>
+                <TableColumn fx:id="colStatus" text="Trạng thái" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Form nhập liệu -->
+    <bottom>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" bottom="10" left="10" right="10"/>
+            </padding>
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT"/>
+                    <ColumnConstraints halignment="LEFT"/>
+                </columnConstraints>
+                <children>
+                    <Label text="Số phòng:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNumber" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Loại phòng:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtType" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Giá (VNĐ):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPrice" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Trạng thái:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbStatus" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </children>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Thêm" onAction="#handleAddRoom"/>
+                <Button text="Cập nhật" onAction="#handleUpdateRoom"/>
+                <Button text="Xóa" onAction="#handleDeleteRoom"/>
+            </HBox>
+
+            <Label fx:id="lblMessage" textFill="red"/>
+        </VBox>
+    </bottom>
+</BorderPane>

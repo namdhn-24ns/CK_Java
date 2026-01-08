@@ -1,0 +1,208 @@
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-background-color: linear-gradient(to bottom right, #a8edea, #fed6e3);
+    -fx-text-fill: #2f3640;
+}
+
+/* Label */
+.label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2d3436;
+}
+
+/* Title */
+.title-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2d3436;
+}
+
+/* User info */
+.user-label {
+    -fx-font-style: italic;
+    -fx-text-fill: #0984e3;
+}
+
+/* Header */
+.header-bar {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+    -fx-border-color: #b2bec3;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 16;
+    -fx-pref-height: 55px;
+}
+
+/* Button */
+.button {
+    -fx-background-color: #74b9ff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 5 12;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #0984e3;
+}
+
+/* Signup Button */
+#signup-button {
+    -fx-background-color: #fd7e14;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 5 12;
+}
+
+#signup-button:hover {
+    -fx-background-color: #e1701a;
+}
+
+/* Input Fields */
+.text-field, .combo-box, .date-picker, .password-field {
+    -fx-background-color: rgba(255, 255, 255, 0.9);
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #dcdde1;
+    -fx-padding: 5 10;
+    -fx-font-size: 13px;
+}
+
+/* TabPane */
+.tab-pane {
+    -fx-tab-min-width: 110px;
+    -fx-tab-max-width: 140px;
+    -fx-tab-min-height: 35px;
+    -fx-background-color: transparent;
+}
+
+.tab {
+    -fx-background-color: rgba(255, 255, 255, 0.5);
+    -fx-background-radius: 10;
+    -fx-padding: 4 8;
+}
+
+.tab:selected {
+    -fx-background-color: #74b9ff;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+}
+
+.tab .tab-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2d3436;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+/* TableView */
+.table-view {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-background-color: rgba(255, 255, 255, 0.9);
+    -fx-padding: 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: #dfe6e9;
+    -fx-padding: 8 4;
+}
+
+.table-view .column-header-background {
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .cell {
+    -fx-font-size: 13px;
+    -fx-padding: 8 6;
+    -fx-text-fill: #2d3436;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-cell-size: 40px;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #74b9ff;
+    -fx-text-fill: white;
+}
+
+/* Expense Form */
+#expenseFormPane {
+    -fx-background-color: rgba(255, 255, 255, 0.5);
+    -fx-background-radius: 8;
+    -fx-padding: 10 15;
+}
+
+#expenseTable {
+    -fx-anchor-pane-top-anchor: 0;
+    -fx-anchor-pane-bottom-anchor: 70;
+}
+
+#back-button {
+    -fx-background-color: #dfe6e9;
+    -fx-text-fill: #2d3436;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 5 12;
+    -fx-font-size: 13px;
+}
+
+#back-button:hover {
+    -fx-background-color: #b2bec3;
+}
+
+/* === CHART === */
+
+.chart-title {
+    -fx-text-fill: #2d3436;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #2d3436;
+}
+
+/* Chart legend item – KHÔNG override màu để giữ màu cam/vàng tự động */
+.chart-legend-item-symbol {
+    /* Xoá mọi override màu */
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+
+.chart-pie-label {
+    -fx-text-fill: #2d3436;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #636e72;
+}
+
+.axis-label, .axis-tick-label {
+    -fx-text-fill: #2d3436;
+}
+
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: #dfe6e9;
+}
+.table-view {
+    -fx-background-color: white;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0.2, 0, 1);
+}
+
+.table-view .column-header {
+    -fx-background-color: #f0f8ff;
+    -fx-font-weight: bold;
+}
+

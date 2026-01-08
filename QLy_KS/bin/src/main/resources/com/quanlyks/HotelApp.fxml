@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.quanlyks.controller.HotelAppController"
+            prefHeight="600.0" prefWidth="900.0"
+            stylesheets="@style.css"
+            styleClass="root">
+
+    <!-- Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header-bar">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <children>
+                <Label styleClass="title-label" text="🏨 Quản lý khách sạn"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleOpenRoomManager" text="🧩 Quản lý phòng"/>
+                <Label fx:id="lblUser" styleClass="user-label" text="Người dùng: "/>
+
+
+                <!-- ✅ Nút Đăng xuất -->
+                <Button onAction="#handleLogout"
+                        text="🚪 Đăng xuất"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- 👇 Bạn thêm tiếp phần center, left, bottom ở đây nếu có -->
+
+
+        <!-- Main Tabs -->
+    <center>
+        <TabPane fx:id="mainTabPane" styleClass="tab-pane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+
+                <Tab text="👤 Quản lý khách">
+                    <BorderPane style="-fx-background-color: linear-gradient(to bottom right, #f0f4ff, #e8efff);">
+
+                        <!-- 🔍 TOP: Tìm kiếm & chào -->
+                        <top>
+                            <VBox spacing="8" style="-fx-padding: 15;">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="🔍 Tìm khách:" style="-fx-font-size: 14px;" />
+                                    <TextField fx:id="txtSearchGuest"
+                                               promptText="Nhập tên khách..."
+                                               style="-fx-background-radius: 8; -fx-padding: 6;"
+                                               HBox.hgrow="ALWAYS"/>
+                                    <Button onAction="#handleSearchGuest"
+                                            text="Tìm"
+                                            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 8;" />
+                                </HBox>
+                                <Label fx:id="lblWelcomeQuote"
+                                       alignment="CENTER_LEFT"
+                                       style="-fx-font-style: italic; -fx-text-fill: #555; -fx-font-size: 13px; -fx-padding: 5 0 0 5;" />
+                            </VBox>
+                        </top>
+
+                        <!-- 📋 CENTER: Danh sách khách + Thẻ thông tin -->
+                        <center>
+                            <HBox spacing="15" style="-fx-padding: 0 15 15 15;" VBox.vgrow="ALWAYS">
+
+                                <!-- Bảng danh sách -->
+                                <VBox spacing="10" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                                    <TableView fx:id="tableGuests"
+                                               VBox.vgrow="ALWAYS"
+                                               style="-fx-background-radius: 10; -fx-border-radius: 10;">
+                                        <columns>
+                                            <TableColumn fx:id="colGuestAvatar" prefWidth="60" text="🖼" />
+                                            <TableColumn fx:id="colGuestId" prefWidth="60" text="ID" />
+                                            <TableColumn fx:id="colGuestName" prefWidth="220" text="👤 Tên khách" />
+                                            <TableColumn fx:id="colGuestPhone" prefWidth="180" text="📞 Số ĐT" />
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+
+                                <!-- Thẻ thông tin khách -->
+                                <VBox spacing="12"
+                                      minWidth="260" maxWidth="300" prefWidth="280"
+                                      alignment="TOP_CENTER"
+                                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0.3, 0, 2);">
+                                    <ImageView fx:id="imgSelectedAvatar"
+                                               fitWidth="100" fitHeight="100" preserveRatio="true"
+                                               style="-fx-border-radius: 50%;" />
+                                    <Label fx:id="lblSelectedName" text="Tên: ..." style="-fx-font-weight: bold;" />
+                                    <Label fx:id="lblSelectedPhone" text="SĐT: ..." />
+                                    <Button fx:id="btnViewBookingHistory"
+                                            text="📄 Xem lịch sử đặt"
+                                            onAction="#handleViewBookingHistory"
+                                            style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-background-radius: 8;" />
+                                </VBox>
+
+                            </HBox>
+                        </center>
+
+                        <!-- ➕ BOTTOM: Thêm & Xóa khách -->
+                        <bottom>
+                            <VBox spacing="10" style="-fx-padding: 15;">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="📝 Tên mới:" />
+                                    <TextField fx:id="txtGuestName" promptText="Tên khách mới" style="-fx-background-radius: 8;" />
+                                    <Label text="📱 SĐT:" />
+                                    <TextField fx:id="txtGuestPhone" promptText="Số điện thoại" style="-fx-background-radius: 8;" />
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button onAction="#handleAddGuest" text="➕ Thêm"
+                                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 8;" />
+                                    <Button onAction="#handleDeleteGuest" text="🗑️ Xóa"
+                                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 8;" />
+                                </HBox>
+
+                                <HBox spacing="20" alignment="CENTER_LEFT">
+                                    <Label fx:id="lblGuestMessage" style="-fx-text-fill: green; -fx-font-style: italic;" />
+                                    <Label fx:id="lblTotalBookings"
+                                           text="Tổng lượt đặt phòng: 0"
+                                           style="-fx-background-color: #e0f0ff; -fx-padding: 8 15; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                                </HBox>
+                            </VBox>
+                        </bottom>
+
+                    </BorderPane>
+                </Tab>
+
+
+                <Tab text="🛏 Đặt phòng">
+                    <AnchorPane>
+
+                        <!-- Ảnh nền toàn màn -->
+                        <ImageView fx:id="roomImage"
+                                   AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0"
+                                   preserveRatio="false" smooth="true" opacity="0.3" />
+
+                        <!-- HBox tổng, dồn hết sang trái -->
+                        <HBox spacing="40" alignment="TOP_LEFT"
+                              AnchorPane.leftAnchor="40" AnchorPane.topAnchor="30" AnchorPane.bottomAnchor="30" AnchorPane.rightAnchor="40">
+
+                            <!-- Bọc FORM + THÔNG TIN PHÒNG vào VBox trái -->
+                            <VBox spacing="25" maxWidth="560"
+                                  style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 30;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.2, 0, 2);">
+
+                                <!-- Tiêu đề -->
+                                <Label text="🛎️ Đặt phòng"
+                                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+                                <!-- Form đặt -->
+                                <GridPane hgap="10" vgap="15">
+                                    <columnConstraints>
+                                        <ColumnConstraints halignment="RIGHT" minWidth="110"/>
+                                        <ColumnConstraints minWidth="280"/>
+                                    </columnConstraints>
+                                    <children>
+                                        <Label text="Khách:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <ComboBox fx:id="comboGuest" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="Loại phòng:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <ComboBox fx:id="comboRoomType" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <Label text="Ngày nhận:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <DatePicker fx:id="dpCheckIn" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                        <Label text="Ngày trả:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                        <DatePicker fx:id="dpCheckOut" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                    </children>
+                                </GridPane>
+
+                                <!-- Nút và trạng thái -->
+                                <HBox spacing="20" alignment="CENTER_LEFT">
+                                    <Button text="📦 Đặt phòng" onAction="#handleBookRoom"
+                                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6;" />
+                                    <Label fx:id="lblBookingStatus"
+                                           style="-fx-text-fill: #e67e22; -fx-font-weight: bold;" />
+                                </HBox>
+
+                                <!-- Box thông tin phòng -->
+                                <VBox spacing="12" fx:id="roomInfoBox" visible="false"
+                                      style="-fx-background-color: #f9f9f9; -fx-background-radius: 10; -fx-padding: 15;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0.2, 0, 2);">
+                                    <Label text="📋 Thông tin phòng"
+                                           style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #34495e;" />
+                                    <Label fx:id="lblRoomType" text="Loại: ..." />
+                                    <Label fx:id="lblRoomPrice" text="Giá: ..." />
+                                    <Label fx:id="lblRoomFeatures" text="Tiện nghi: ..." wrapText="true"/>
+                                </VBox>
+                            </VBox>
+
+                            <!-- Dồn trái bằng Region -->
+                            <Region HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </AnchorPane>
+                </Tab>
+
+                <Tab text="📋 Danh sách đặt phòng">
+                    <VBox spacing="20" style="-fx-padding: 15;" VBox.vgrow="ALWAYS">
+
+                        <!-- 🎯 CARD: Bộ lọc và hành động -->
+                        <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0.2, 0, 1);">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <ComboBox fx:id="cbBookingGuest" promptText="Chọn khách" prefWidth="150" />
+                                <ComboBox fx:id="cbBookingRoom" promptText="Chọn phòng" prefWidth="150" />
+                                <DatePicker fx:id="cbCheckIn" promptText="Ngày vào" prefWidth="130" />
+                                <DatePicker fx:id="cbCheckOut" promptText="Ngày ra" prefWidth="130" />
+                                <Button onAction="#handleAddBooking" text="➕ Thêm"
+                                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 8;" />
+                                <Button onAction="#handleDeleteBooking" text="🗑 Xóa"
+                                        style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-background-radius: 8;" />
+                            </HBox>
+                        </VBox>
+
+                        <!-- 🎯 CARD: Bảng dữ liệu -->
+                        <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0.2, 0, 1);" VBox.vgrow="ALWAYS">
+
+                            <!-- 📊 Tổng số lượt -->
+                            <Label fx:id="lblTotalBookin12gs"
+                                   text="Tổng lượt đặt: 0"
+                                   style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-background-color: #e0f7fa; -fx-padding: 8 15; -fx-background-radius: 8;" />
+
+                            <!-- 📋 Bảng danh sách -->
+                            <TableView fx:id="bookingTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="bookingIdColumn" text="ID" />
+                                    <TableColumn fx:id="guestNameColumn" text="Khách" />
+                                    <TableColumn fx:id="roomNumberColumn" text="Phòng" />
+                                    <TableColumn fx:id="checkInColumn" text="Ngày vào" />
+                                    <TableColumn fx:id="checkOutColumn" text="Ngày ra" />
+                                </columns>
+                            </TableView>
+
+                            <!-- 📝 Thông báo -->
+                            <Label fx:id="lblBookingNotice"
+                                   style="-fx-text-fill: red; -fx-font-style: italic;" text="" />
+
+                            <!-- 🖨️ Nút in hóa đơn -->
+                            <HBox alignment="CENTER_RIGHT">
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnPrintInvoice" onAction="#handlePrintInvoice"
+                                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8;"
+                                        text="🖨️ In hóa đơn" />
+                            </HBox>
+                        </VBox>
+
+                    </VBox>
+                </Tab>
+
+                <Tab text="❌ Hủy phòng">
+                    <BorderPane>
+                        <center>
+                            <HBox alignment="TOP_LEFT" spacing="20" style="-fx-padding: 10;">
+                                <!-- 📋 Cột trái: Bảng đặt phòng -->
+                                <VBox HBox.hgrow="ALWAYS">
+                                    <TableView fx:id="tableBookings" VBox.vgrow="ALWAYS">
+                                        <columns>
+                                            <TableColumn fx:id="colBookingId" text="ID" />
+                                            <TableColumn fx:id="colBookingGuest" text="Khách" />
+                                            <TableColumn fx:id="colBookingRoom" text="Phòng" />
+                                            <TableColumn fx:id="colBookingCheckIn" text="Ngày nhận" />
+                                            <TableColumn fx:id="colBookingCheckOut" text="Ngày trả" />
+                                            <TableColumn fx:id="vipColumn" text="⭐ VIP" prefWidth="60" />
+
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+
+                                <!-- 📆 Cột phải: Lọc ngày, lượt hủy, câu nói & logo -->
+                                <VBox alignment="TOP_LEFT" spacing="15" style="-fx-padding: 10;" maxWidth="300">
+                                    <!-- Date picker -->
+                                    <VBox spacing="5">
+                                        <Label style="-fx-font-weight: bold;" text="📅 Xem lượt đặt theo ngày:" />
+                                        <DatePicker fx:id="dpBookingOverview" onAction="#handleDateSelected" />
+                                        <Label fx:id="lblTodayCanceled" style="-fx-font-weight: bold; -fx-text-fill: #cc0000;" text="Lượt hủy hôm nay: 0" />
+                                    </VBox>
+
+                                    <!-- Quote -->
+                                    <VBox spacing="5" style="-fx-background-color: rgba(255,255,255,0.3); -fx-padding: 10; -fx-border-color: #ccc; -fx-border-radius: 6;">
+                                        <Label style="-fx-font-weight: bold;" text="💬 Mỗi ngày một câu nói" />
+                                        <Label fx:id="lblDailyQuote" maxWidth="250" wrapText="true" style="-fx-text-fill: #333; -fx-font-style: italic;" />
+                                    </VBox>
+
+                                    <!-- ✅ Logo nhỏ gọn -->
+                                    <ImageView fx:id="imgLogo"
+                                               fitHeight="120" fitWidth="120"
+                                               preserveRatio="true"
+                                               style="-fx-opacity: 0.9; -fx-effect: dropshadow(gaussian, #aaa, 5, 0.5, 0, 0);">
+                                        <image>
+                                            <Image url="@images/vtuu_logo.png" />
+                                        </image>
+                                    </ImageView>
+                                </VBox>
+                            </HBox>
+                        </center>
+
+                        <bottom>
+                            <HBox alignment="CENTER_RIGHT">
+                                <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+                                <children>
+                                    <Button onAction="#handleCancelBooking" text="Hủy đặt phòng" />
+                                </children>
+                            </HBox>
+                        </bottom>
+                    </BorderPane>
+                </Tab>
+
+
+
+                <!-- Tab: Thu chi -->
+                <Tab text="💰 Thu chi">
+                    <BorderPane>
+
+                        <!-- Thông tin tổng -->
+                        <top>
+                            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 10;">
+                                <Label text="Tổng thu:" />
+                                <Label fx:id="lblTotalRevenue" styleClass="info-label" />
+                                <Label text="Tổng chi:" />
+                                <Label fx:id="lblTotalExpense" styleClass="info-label" />
+                                <Label text="Lợi nhuận:" />
+                                <Label fx:id="lblProfit" styleClass="info-label" />
+                            </HBox>
+                        </top>
+
+                        <!-- Khu vực bảng chi phí + biểu đồ -->
+                        <center>
+                            <HBox spacing="20" style="-fx-padding: 10;">
+                                <!-- Bảng chi phí -->
+                                <TableView fx:id="tableExpenses" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colExpenseDesc" prefWidth="250" text="Mô tả" />
+                                        <TableColumn fx:id="colExpenseAmount" prefWidth="120" text="Số tiền" />
+                                        <TableColumn fx:id="colExpenseDate" prefWidth="150" text="Ngày" />
+                                    </columns>
+                                </TableView>
+
+                                <!-- Biểu đồ -->
+                                <VBox alignment="TOP_CENTER" spacing="20" HBox.hgrow="ALWAYS">
+                                    <PieChart fx:id="expensePieChart" VBox.vgrow="ALWAYS" title="Phân bổ chi phí" />
+                                    <LineChart fx:id="expenseLineChart" VBox.vgrow="ALWAYS" title="Chi phí theo thời gian">
+                                        <xAxis>
+                                            <CategoryAxis label="Ngày" />
+                                        </xAxis>
+                                        <yAxis>
+                                            <NumberAxis label="Số tiền" />
+                                        </yAxis>
+                                    </LineChart>
+                                </VBox>
+                            </HBox>
+                        </center>
+
+                        <!-- Thêm chi phí -->
+                        <bottom>
+                            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10;">
+                                <Label text="Nội dung:" />
+                                <TextField fx:id="txtExpenseDesc" prefWidth="200" promptText="Nhập mô tả chi phí" />
+                                <Label text="Số tiền:" />
+                                <TextField fx:id="txtExpenseAmount" prefWidth="120" promptText="Nhập số tiền" />
+                                <Button onAction="#handleAddExpense" text="➕ Thêm chi phí" />
+                            </HBox>
+                        </bottom>
+
+                    </BorderPane>
+                </Tab>
+
+
+            <Tab text="📈 Thống kê">
+                <VBox spacing="10" style="-fx-padding: 15;">
+                    <!-- Nút chuyển chế độ -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Chế độ hiển thị biểu đồ:" />
+                        <ToggleButton fx:id="btnToggleChart" onAction="#handleToggleChart" text="🔁 Theo ngày" />
+                    </HBox>
+
+                    <!-- Chú thích màu biểu đồ -->
+                    <HBox fx:id="legendBox" alignment="CENTER" spacing="30">
+                        <Label style="-fx-text-fill: #FFA500; -fx-font-weight: bold;" text="■ Doanh thu" />
+                        <Label style="-fx-text-fill: #FF4500; -fx-font-weight: bold;" text="■ Chi phí" />
+                        <Label style="-fx-text-fill: #32CD32; -fx-font-weight: bold;" text="■ Lợi nhuận" />
+                    </HBox>
+
+                    <!-- Vùng biểu đồ -->
+                    <StackPane fx:id="chartStack" style="-fx-background-color: #fefefe; -fx-border-color: #ccc; -fx-border-radius: 10; -fx-padding: 10;">
+
+                        <!-- Biểu đồ cột theo ngày -->
+                        <BarChart fx:id="barChart"
+                                  title="Biểu đồ thu/chi theo ngày"
+                                  legendVisible="false"
+                                  StackPane.alignment="TOP_CENTER"
+                                  prefHeight="400"
+                                  animated="true">
+                            <xAxis>
+                                <CategoryAxis fx:id="xAxis" label="Ngày" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis fx:id="yAxis" label="Số tiền" forceZeroInRange="true" />
+                            </yAxis>
+                        </BarChart>
+
+                        <!-- Biểu đồ tròn theo tháng -->
+                        <ScrollPane fx:id="pieScrollPane"
+                                    visible="false"
+                                    fitToWidth="true"
+                                    fitToHeight="true"
+                                    style="-fx-background-color: transparent;">
+                            <FlowPane fx:id="monthlyPieChartContainer"
+                                      hgap="60" vgap="50"
+                                      alignment="CENTER"
+                                      style="-fx-padding: 20;" />
+                        </ScrollPane>
+                    </StackPane>
+                </VBox>
+            </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
